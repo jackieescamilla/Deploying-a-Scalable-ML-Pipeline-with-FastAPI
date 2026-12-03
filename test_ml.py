@@ -1,28 +1,46 @@
 import pytest
-# TODO: add necessary import
+import numpy as np
+from sklearn.ensemble import RandomForestClassifier
 
-# TODO: implement the first test. Change the function name and input as needed
-def test_one():
-    """
-    # add description for the first test
-    """
-    # Your code here
-    pass
+from ml.data import apply_label
+from ml.model import train_model, compute_model_metrics, inference
 
 
-# TODO: implement the second test. Change the function name and input as needed
-def test_two():
+def test_apply_labels():
     """
-    # add description for the second test
+    Test that binary predictions return the correct salary labels.
     """
-    # Your code here
-    pass
+    assert apply_label(np.array([0])) == "<=50K"
+    assert apply_label(np.array([1])) == ">50K"
 
 
-# TODO: implement the third test. Change the function name and input as needed
-def test_three():
+def test_train_model():
     """
-    # add description for the third test
+    Test that the model uses Random Forest and returns predictions.
     """
-    # Your code here
-    pass
+    X_train = np.array([[1, 2], [2, 3], [4, 5], [5, 6]])
+    y_train = np.array([0, 0, 1, 1])
+
+    model = train_model(X_train, y_train)
+
+    assert isinstance(model, RandomForestClassifier)
+
+    predictions = inference(model, X_train)
+
+    assert isinstance(predictions, np.ndarray)
+    assert predictions.shape == y_train.shape
+    assert set(predictions).issubset({0, 1})
+
+
+def test_compute_model_metrics():
+    """
+    Test that precision, recall, and F1 return expected values.
+    """
+    y = np.array([0, 0, 1, 1])
+    preds = np.array([0, 1, 1, 1])
+
+    precision, recall, fbeta = compute_model_metrics(y, preds)
+
+    assert precision == pytest.approx(2 / 3)
+    assert recall == pytest.approx(1.0)
+    assert fbeta == pytest.approx(0.8)
