@@ -2,15 +2,12 @@ import json
 
 import requests
 
-# TODO: send a GET using the URL http://127.0.0.1:8000
-r = None # Your code here
+# Send a GET request
+r = requests.get("http://127.0.0.1:8000", timeout=30)
 
-# TODO: print the status code
-# print()
-# TODO: print the welcome message
-# print()
-
-
+# Print the status code and welcome message
+print(f"Status Code: {r.status_code}")
+print(f"Result: {r.json()['message']}")
 
 data = {
     "age": 37,
@@ -29,10 +26,14 @@ data = {
     "native-country": "United-States",
 }
 
-# TODO: send a POST using the data above
-r = None # Your code here
+# Send a POST request
+r = requests.post(
+    "http://127.0.0.1:8000/data/",
+    data=json.dumps(data),
+    headers={"Content-Type": "application/json"},
+    timeout=30,
+)
 
-# TODO: print the status code
-# print()
-# TODO: print the result
-# print()
+# Print the status code and prediction
+print(f"Status Code: {r.status_code}")
+print(f"Result: {r.json()['result']}")
